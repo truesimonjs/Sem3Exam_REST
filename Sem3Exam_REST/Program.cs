@@ -1,4 +1,6 @@
 
+using Sem3Exam_REST.Services;
+
 namespace Sem3Exam_REST
 {
     public class Program
@@ -28,6 +30,10 @@ namespace Sem3Exam_REST
 
             app.MapControllers();
 
+            PowerPriceRepo repo = new();
+            PowerPrice[] result = repo.GetFromApi().Result;
+            Console.WriteLine(result[0].DayAheadPriceDKK);
+            //Console.WriteLine($"price in dkk is {result[0].DayAheadPriceDKK} price area is {result[0].PriceArea}");
             app.Run();
         }
     }

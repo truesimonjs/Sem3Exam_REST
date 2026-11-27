@@ -13,7 +13,10 @@ namespace Sem3Exam_REST.Services
         public List<PowerPrice> Read (DateTime day,PriceArea area)
         {
             List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
-            //
+            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area.ToString()).ToList();
+          
+            
+            /*
             List<PowerPrice> sortedPrices = new();
             foreach (PowerPrice price in prices)
             {
@@ -22,10 +25,8 @@ namespace Sem3Exam_REST.Services
                     sortedPrices.Add(price);
                 }
             }
-            Console.WriteLine(area.ToString());
-            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area.ToString()).ToList();
             return sortedPrices;
-            //
+            */
         }
         private ApiResponse apiResponse;
         private DateTime lastApiCall =DateTime.UnixEpoch;

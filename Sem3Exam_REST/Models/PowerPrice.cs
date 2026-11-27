@@ -5,7 +5,7 @@ namespace Sem3Exam_REST.Models
 {
     public class PowerPrice : IHasId
     {
-       public int Id { get; set; }
+         public int Id { get; set; }
         //public DateTime TimeUTC { get; set; }
         public DateTime TimeDK { get; set; }
         public string PriceArea { get; set; }

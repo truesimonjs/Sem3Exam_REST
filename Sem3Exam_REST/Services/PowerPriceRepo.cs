@@ -3,24 +3,45 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
+using Sem3Exam_REST.Models;
 namespace Sem3Exam_REST.Services
 {
     public class PowerPriceRepo
     {
         static HttpClient client = new();
 
-        public PowerPrice[] Read (DateTime day)
+        public List<PowerPrice> Read (DateTime day,PriceArea area)
         {
-            PowerPrice[] prices = GetFromApi().Result;
-
+            List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
+            //
+            List<PowerPrice> sortedPrices = new();
+            foreach (PowerPrice price in prices)
+            {
+                if (price.TimeDK.Date == day.Date)
+                {
+                    sortedPrices.Add(price);
+                }
+            }
+            Console.WriteLine(area.ToString());
+            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area.ToString()).ToList();
+            return sortedPrices;
+            //
         }
+        private ApiResponse apiResponse;
+        private DateTime lastApiCall =DateTime.UnixEpoch;
         public async Task<PowerPrice[]> GetFromApi()
         {
-            client.BaseAddress = new Uri("https://api.energidataservice.dk/");
-            string path = "dataset/DayAheadPrices?offset=0&start=2026-11-25T00:00&end=2026-11-25T23:59&filter=%7B%22PriceArea%22:[%22DK1%22]%7D&sort=TimeUTC%20DESC";
-            HttpResponseMessage response = await client.GetAsync(path);
-            
-            var apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
+            const int ApiCallRateMinute = 30;
+            TimeSpan lastCall = DateTime.Now.Subtract(lastApiCall);
+            if (lastCall.TotalMinutes>ApiCallRateMinute)
+            {
+                client.BaseAddress = new Uri("https://api.energidataservice.dk/");
+                string path = "dataset/DayAheadPrices?offset=0&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeUTC%20DESC";
+                HttpResponseMessage response = await client.GetAsync(path);
+
+                apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
+                lastApiCall = DateTime.Now;
+            }
             return apiResponse?.Records ?? Array.Empty<PowerPrice>();
         }
     }
@@ -33,13 +54,11 @@ namespace Sem3Exam_REST.Services
         public string Dataset { get; set; }
         public PowerPrice[] Records { get; set; }
     }
-
-    public class PowerPrice
+    public enum PriceArea
     {
-        public DateTime TimeUTC { get; set; }
-        public DateTime TimeDK { get; set; }
-        public string PriceArea { get; set; }
-        public decimal DayAheadPriceEUR { get; set; }
-        public decimal DayAheadPriceDKK { get; set; }
+        DK1,DK2
+            
     }
+
+   
 }

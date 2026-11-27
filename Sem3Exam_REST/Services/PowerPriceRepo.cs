@@ -9,24 +9,16 @@ namespace Sem3Exam_REST.Services
     public class PowerPriceRepo
     {
         static HttpClient client = new();
+        static PowerPriceRepo()
+        {
+            client.BaseAddress = new Uri("https://api.energidataservice.dk/");
+        }
 
-        public List<PowerPrice> Read (DateTime day,PriceArea area)
+        public List<PowerPrice> Read (DateTime day,string area)
         {
             List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
-            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area.ToString()).ToList();
-          
-            
-            /*
-            List<PowerPrice> sortedPrices = new();
-            foreach (PowerPrice price in prices)
-            {
-                if (price.TimeDK.Date == day.Date)
-                {
-                    sortedPrices.Add(price);
-                }
-            }
-            return sortedPrices;
-            */
+            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
+
         }
         private ApiResponse apiResponse;
         private DateTime lastApiCall =DateTime.UnixEpoch;
@@ -36,8 +28,8 @@ namespace Sem3Exam_REST.Services
             TimeSpan lastCall = DateTime.Now.Subtract(lastApiCall);
             if (lastCall.TotalMinutes>ApiCallRateMinute)
             {
-                client.BaseAddress = new Uri("https://api.energidataservice.dk/");
-                string path = "dataset/DayAheadPrices?offset=0&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeUTC%20DESC";
+                string today = DateTime.Now.ToString("yyyy-MM-dd");
+                string path = $"dataset/DayAheadPrices?offset=0&start={today}T00:00&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeDK%20DESC";
                 HttpResponseMessage response = await client.GetAsync(path);
 
                 apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
@@ -55,11 +47,7 @@ namespace Sem3Exam_REST.Services
         public string Dataset { get; set; }
         public PowerPrice[] Records { get; set; }
     }
-    public enum PriceArea
-    {
-        DK1,DK2
-            
-    }
+ 
 
    
 }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Sem3Exam_REST.Models;
 using Sem3Exam_REST.Services;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -9,9 +10,10 @@ namespace Sem3Exam_REST.Controllers
     [ApiController]
     public class PowerPriceController : ControllerBase
     {
+        private PowerPriceRepo repo;
         public PowerPriceController(PowerPriceRepo repo)
         {
-
+            this.repo = repo;
         }
         // GET: api/<PowerPrice>
         [HttpGet]
@@ -21,10 +23,11 @@ namespace Sem3Exam_REST.Controllers
         }
 
         // GET api/<PowerPrice>/5
-        [HttpGet("{date}")]
-        public string Get(DateTime date)
+        [HttpGet("{area}/{date}")]
+        public List<PowerPrice> Get(DateTime date,string area)
         {
-            return "value";
+            
+            return repo.Read(date, area);
         }
 
         // POST api/<PowerPrice>

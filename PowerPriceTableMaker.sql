@@ -1,9 +1,9 @@
 ﻿drop table if exists [dbo].PowerPrices
 create table [PowerPrices]
 (
-[date] date Primary KEY,
-[priceArea] nvarchar (255),
-[price] decimal
+[TimeDK] datetime Primary KEY,
+[PriceArea] nvarchar (255),
+[DayAheadPriceDKK] decimal
 
 
 )

@@ -14,7 +14,7 @@ namespace Sem3Exam_REST
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-
+            builder.Services.AddSingleton<PowerPriceRepo, PowerPriceRepo>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -31,11 +31,7 @@ namespace Sem3Exam_REST
             app.MapControllers();
 
             PowerPriceRepo repo = new();
-            PowerPrice[] result = repo.GetFromApi().Result;
-            Console.WriteLine(result[0].DayAheadPriceDKK);
-            result = repo.Read(DateTime.Today,PriceArea.DK1).ToArray();
-            Console.WriteLine(result.Length);
-            //Console.WriteLine($"price in dkk is {result[0].DayAheadPriceDKK} price area is {result[0].PriceArea}");
+          
             app.Run();
         }
     }

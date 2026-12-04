@@ -14,5 +14,16 @@ namespace Sem3Exam_REST.Services
             return entity.TimeDK;
 
         }
+        public virtual List<PowerPrice> Read(DateTime day, string area)
+        {
+            using simonjs_dk_db_PrimaryContext context = new();
+            IQueryable<PowerPrice> query = context.Set<PowerPrice>();
+            List<PowerPrice> prices = query.ToList();
+
+            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
+            
+
+        }
     }
+    
 }

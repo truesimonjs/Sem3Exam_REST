@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Sem3Exam_REST.Models;
+using Microsoft.OpenApi.MicrosoftExtensions;
 namespace Sem3Exam_REST.Services
 {
     public class PowerPriceRepo
@@ -17,6 +18,8 @@ namespace Sem3Exam_REST.Services
         public List<PowerPrice> Read (DateTime day,string area)
         {
             List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
+            EFCPowerPriceRepo repo = new();
+            //repo.Create(prices[0]);
             return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
 
         }

@@ -19,7 +19,7 @@ namespace Sem3Exam_REST.Services
         {
             List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
             EFCPowerPriceRepo repo = new();
-            //repo.Create(prices[0]);
+            repo.SavePrice(prices[0]);
             return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
 
         }

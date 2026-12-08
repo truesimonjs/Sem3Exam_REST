@@ -1,17 +1,25 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Sem3Exam_REST.Models;
 
 namespace Sem3Exam_REST.Services
 {
     public class EFCPowerPriceRepo
     {
-        public virtual DateTime Create(PowerPrice entity)
+        public virtual DateTime SavePrice(PowerPrice entity)
         {
             using simonjs_dk_db_PrimaryContext context = new();
             DbSet<PowerPrice> dbSet = context.Set<PowerPrice>();
+            PowerPrice unit = dbSet.Find(entity.TimeDK);
+            if(unit == null)
+            {
+                dbSet.Add(entity);
+            } 
+            else
+            {
+                unit.DayAheadPriceDKK = entity.DayAheadPriceDKK;
+            }
             
-            dbSet.Add(entity);
-            //context.Update(entity);
             int changes = context.SaveChanges();
             return entity.TimeDK;
 

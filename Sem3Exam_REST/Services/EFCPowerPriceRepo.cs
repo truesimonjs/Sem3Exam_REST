@@ -8,8 +8,10 @@ namespace Sem3Exam_REST.Services
         public virtual DateTime Create(PowerPrice entity)
         {
             using simonjs_dk_db_PrimaryContext context = new();
-            context.Set<PowerPrice>().Add(entity);
-           
+            DbSet<PowerPrice> dbSet = context.Set<PowerPrice>();
+            
+            dbSet.Add(entity);
+            //context.Update(entity);
             int changes = context.SaveChanges();
             return entity.TimeDK;
 

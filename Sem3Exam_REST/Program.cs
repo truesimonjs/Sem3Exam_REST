@@ -16,6 +16,7 @@ namespace Sem3Exam_REST
             builder.Services.AddOpenApi();
             builder.Services.AddSingleton<PowerPriceRepo, PowerPriceRepo>();
             builder.Services.AddSingleton<DailyPriceSummaryRepo>();
+            builder.Services.AddSingleton<UserRepository>();
 
             builder.Services.AddCors(options =>
             {

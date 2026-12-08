@@ -10,8 +10,8 @@ namespace Sem3Exam_REST.Controllers
     [ApiController]
     public class PowerPriceController : ControllerBase
     {
-        private PowerPriceRepo repo;
-        public PowerPriceController(PowerPriceRepo repo)
+        private EFCPowerPriceRepo repo;
+        public PowerPriceController(EFCPowerPriceRepo repo)
         {
             this.repo = repo;
         }

@@ -6,6 +6,11 @@ namespace Sem3Exam_REST.Services
 {
     public class EFCPowerPriceRepo
     {
+        static HttpClient client = new();
+        public EFCPowerPriceRepo()
+        {
+            client.BaseAddress = new Uri("https://api.energidataservice.dk/");
+        }
         public virtual DateTime SavePrice(PowerPrice entity)
         {
             using simonjs_dk_db_PrimaryContext context = new();
@@ -30,9 +35,34 @@ namespace Sem3Exam_REST.Services
             IQueryable<PowerPrice> query = context.Set<PowerPrice>();
             List<PowerPrice> prices = query.ToList();
 
-            return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
-            
+            List<PowerPrice> sortedList = prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
+            Console.WriteLine(sortedList.Count());
+           if (sortedList.Count() == 0)
+            {
+                 prices = GetFromApi(day).Result.ToList<PowerPrice>();
+                sortedList = prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
+            }
+            return sortedList;
 
+        }
+      
+       
+        private DateTime lastApiCall = DateTime.UnixEpoch;
+        public async Task<PowerPrice[]> GetFromApi(DateTime startDate)
+        {
+            ApiResponse apiResponse;
+            TimeSpan lastCall = DateTime.Now.Subtract(lastApiCall);
+           
+                
+                string dateString = startDate.ToString("yyyy-MM-dd");
+                Console.WriteLine(dateString);
+                string path = $"dataset/DayAheadPrices?offset=0&start={dateString}T00:00&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeDK%20DESC";
+                HttpResponseMessage response = await client.GetAsync(path);
+                if(response.ToString().Contains("429")) { Console.WriteLine("rate limited"); }
+                apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();
+                lastApiCall = DateTime.Now;
+            
+            return apiResponse?.Records ?? Array.Empty<PowerPrice>();
         }
     }
     

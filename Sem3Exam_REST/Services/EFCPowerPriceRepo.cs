@@ -31,7 +31,8 @@ namespace Sem3Exam_REST.Services
         }
         public virtual List<PowerPrice> Read(DateTime day, string area)
         {
-            
+           
+
             using simonjs_dk_db_PrimaryContext context = new();
             IQueryable<PowerPrice> query = context.Set<PowerPrice>();
             List<PowerPrice> prices = query.ToList();

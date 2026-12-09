@@ -15,6 +15,19 @@ namespace Sem3Exam_REST
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddSingleton<EFCPowerPriceRepo, EFCPowerPriceRepo>();
+            builder.Services.AddSingleton<DailyPriceSummaryRepo>();
+            builder.Services.AddSingleton<UserRepository>();
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy.AllowAnyOrigin()
+                          .AllowAnyMethod()
+                          .AllowAnyHeader();
+                });
+            });
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -23,7 +36,9 @@ namespace Sem3Exam_REST
                 app.MapOpenApi();
             }
 
-            app.UseHttpsRedirection();
+            // app.UseHttpsRedirection();
+
+            app.UseCors();
 
             app.UseAuthorization();
 

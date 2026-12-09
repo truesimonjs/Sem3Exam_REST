@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Sem3Exam_REST.Models;
+using Microsoft.OpenApi.MicrosoftExtensions;
 namespace Sem3Exam_REST.Services
 {
     public class PowerPriceRepo
@@ -17,6 +18,8 @@ namespace Sem3Exam_REST.Services
         public List<PowerPrice> Read (DateTime day,string area)
         {
             List<PowerPrice> prices = GetFromApi().Result.ToList<PowerPrice>();
+            EFCPowerPriceRepo repo = new();
+            repo.SavePrice(prices[0]);
             return prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
 
         }
@@ -28,8 +31,10 @@ namespace Sem3Exam_REST.Services
             TimeSpan lastCall = DateTime.Now.Subtract(lastApiCall);
             if (lastCall.TotalMinutes>ApiCallRateMinute)
             {
-                string today = DateTime.Now.ToString("yyyy-MM-dd");
-                string path = $"dataset/DayAheadPrices?offset=0&start={today}T00:00&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeDK%20DESC";
+                DateTime pickedTime = DateTime.Now - TimeSpan.FromDays(1);
+                string dateString = pickedTime.ToString("yyyy-MM-dd");
+                Console.WriteLine(dateString);
+                string path = $"dataset/DayAheadPrices?offset=0&start={dateString}T00:00&filter=%7B%22PriceArea%22:[%22dk1%22,%22dk2%22]%7D&sort=TimeDK%20DESC";
                 HttpResponseMessage response = await client.GetAsync(path);
 
                 apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse>();

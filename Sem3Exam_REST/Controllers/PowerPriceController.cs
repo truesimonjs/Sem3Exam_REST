@@ -10,8 +10,8 @@ namespace Sem3Exam_REST.Controllers
     [ApiController]
     public class PowerPriceController : ControllerBase
     {
-        private PowerPriceRepo repo;
-        public PowerPriceController(PowerPriceRepo repo)
+        private EFCPowerPriceRepo repo;
+        public PowerPriceController(EFCPowerPriceRepo repo)
         {
             this.repo = repo;
         }
@@ -26,7 +26,7 @@ namespace Sem3Exam_REST.Controllers
         [HttpGet("{area}/{date}")]
         public List<PowerPrice> Get(DateTime date,string area)
         {
-            
+           
             return repo.Read(date, area);
         }
 

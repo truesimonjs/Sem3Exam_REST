@@ -14,7 +14,7 @@ namespace Sem3Exam_REST
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-            builder.Services.AddSingleton<PowerPriceRepo, PowerPriceRepo>();
+            builder.Services.AddSingleton<EFCPowerPriceRepo, EFCPowerPriceRepo>();
             builder.Services.AddSingleton<DailyPriceSummaryRepo>();
             builder.Services.AddSingleton<UserRepository>();
 

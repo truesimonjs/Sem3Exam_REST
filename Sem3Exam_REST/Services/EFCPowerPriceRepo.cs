@@ -36,16 +36,24 @@ namespace Sem3Exam_REST.Services
             List<PowerPrice> prices = query.ToList();
 
             List<PowerPrice> sortedList = prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
-            Console.WriteLine(sortedList.Count());
            if (sortedList.Count() == 0)
             {
+                Console.WriteLine("didn't find in our database, checking public api");
                  prices = GetFromApi(day).Result.ToList<PowerPrice>();
                 sortedList = prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
+                PutPricesInDB(prices);
             }
+           
             return sortedList;
 
         }
-      
+         private async void PutPricesInDB(List<PowerPrice> prices)
+        {
+            foreach (var item in prices)
+            {
+                SavePrice(item);
+            }
+        }
        
         private DateTime lastApiCall = DateTime.UnixEpoch;
         public async Task<PowerPrice[]> GetFromApi(DateTime startDate)

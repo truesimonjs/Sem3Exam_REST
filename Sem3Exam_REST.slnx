@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Sem3Exam_REST/Sem3Exam_REST.csproj" />
+  <Project Path="UnitTestPowerPriceController/UnitTest.csproj" Id="d687818e-57dc-429b-b608-121812decb8d" />
 </Solution>

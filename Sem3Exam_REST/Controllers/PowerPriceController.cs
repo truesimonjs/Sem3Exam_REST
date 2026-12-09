@@ -26,7 +26,7 @@ namespace Sem3Exam_REST.Controllers
         [HttpGet("{area}/{date}")]
         public List<PowerPrice> Get(DateTime date,string area)
         {
-            
+           
             return repo.Read(date, area);
         }
 

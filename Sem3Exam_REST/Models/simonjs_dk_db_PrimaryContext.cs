@@ -27,11 +27,11 @@ public partial class simonjs_dk_db_PrimaryContext : DbContext
     {
         modelBuilder.Entity<PowerPrice>(entity =>
         {
-            entity.HasKey(e => e.TimeDK).HasName("PK__PowerPri__E04EA0D0103DD3B0");
+            entity.HasKey(e => new { e.TimeDK, e.PriceArea }).HasName("PK__PowerPri__0527F58D59C74C05");
 
             entity.Property(e => e.TimeDK).HasColumnType("datetime");
-            entity.Property(e => e.DayAheadPriceDKK).HasColumnType("decimal(18, 0)");
             entity.Property(e => e.PriceArea).HasMaxLength(255);
+            entity.Property(e => e.DayAheadPriceDKK).HasColumnType("decimal(18, 0)");
         });
 
         OnModelCreatingPartial(modelBuilder);

@@ -15,7 +15,7 @@ namespace Sem3Exam_REST.Services
         {
             using simonjs_dk_db_PrimaryContext context = new();
             DbSet<PowerPrice> dbSet = context.Set<PowerPrice>();
-            PowerPrice unit = dbSet.Find(entity.TimeDK);
+            PowerPrice unit = dbSet.Find(entity.TimeDK, entity.PriceArea);
             if(unit == null)
             {
                 dbSet.Add(entity);

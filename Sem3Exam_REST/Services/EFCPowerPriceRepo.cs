@@ -43,7 +43,7 @@ namespace Sem3Exam_REST.Services
                 Console.WriteLine("didn't find in our database, checking public api");
                  prices = GetFromApi(day).Result.ToList<PowerPrice>();
                 sortedList = prices.Where(price => price.TimeDK.Date == day.Date && price.PriceArea == area).ToList();
-                PutPricesInDB(prices);
+              Task.Run( () => PutPricesInDB(prices) );
             }
            
             return sortedList;
@@ -51,10 +51,13 @@ namespace Sem3Exam_REST.Services
         }
          private async void PutPricesInDB(List<PowerPrice> prices)
         {
+           
             foreach (var item in prices)
             {
                 SavePrice(item);
+                
             }
+            Console.WriteLine("finished putting prices in db");
         }
        
         private DateTime lastApiCall = DateTime.UnixEpoch;

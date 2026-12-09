@@ -1,4 +1,6 @@
 
+using Sem3Exam_REST.Services;
+using Sem3Exam_REST.Models;
 namespace Sem3Exam_REST
 {
     public class Program
@@ -12,7 +14,7 @@ namespace Sem3Exam_REST
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-
+            builder.Services.AddSingleton<EFCPowerPriceRepo, EFCPowerPriceRepo>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -28,6 +30,8 @@ namespace Sem3Exam_REST
 
             app.MapControllers();
 
+            PowerPriceRepo repo = new();
+          
             app.Run();
         }
     }

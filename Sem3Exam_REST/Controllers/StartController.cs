@@ -31,9 +31,23 @@ namespace Sem3Exam_REST.Controllers
         {
             List<PowerPrice> prices = repo.Read(date, area);
 
+            if (prices.Count == 0)
+                return NotFound("No prices found for this date");
+
+            int minute = (date.Minute / 15) * 15;
+
+            if (!prices.Any(p =>
+                p.TimeDK.Date == date.Date &&
+                p.TimeDK.Hour == date.Hour &&
+                p.TimeDK.Minute == minute))
+            {
+                return NotFound("No matching quarter-hour price");
+            }
+
             decimal dailyAverage = GetDailyAverage(prices);
-            decimal currentPrice = GetCurrentPrice(prices);
+            decimal currentPrice = GetCurrentPrice(prices, date);
             decimal difference = currentPrice - dailyAverage;
+
             DailyPriceSummary summary = new()
             {
                 DailyAverage = dailyAverage,
@@ -44,9 +58,9 @@ namespace Sem3Exam_REST.Controllers
 
             summaryRepo.Create(summary);
 
-            Console.WriteLine($"Daily average: {dailyAverage:F3} DKK/MWh");
-            Console.WriteLine($"Current price: {currentPrice:F3} DKK/MWh");
-            Console.WriteLine($"Difference: {difference:F3} DKK/MWh");
+            Console.WriteLine($"Daily average: {dailyAverage:F3}");
+            Console.WriteLine($"Current price: {currentPrice:F3}");
+            Console.WriteLine($"Difference: {difference:F3}");
             Console.WriteLine(date);
 
             return Ok(summary);
@@ -57,14 +71,13 @@ namespace Sem3Exam_REST.Controllers
             return prices.Average(p => p.DayAheadPriceDKK);
         }
 
-        private decimal GetCurrentPrice(List<PowerPrice> prices)
+        private decimal GetCurrentPrice(List<PowerPrice> prices, DateTime date)
         {
-            DateTime now = DateTime.Now;
-            int minute = (now.Minute / 15) * 15;
+            int minute = (date.Minute / 15) * 15;
 
             return prices.First(p =>
-                p.TimeDK.Date == now.Date &&
-                p.TimeDK.Hour == now.Hour &&
+                p.TimeDK.Date == date.Date &&
+                p.TimeDK.Hour == date.Hour &&
                 p.TimeDK.Minute == minute
             ).DayAheadPriceDKK;
         }

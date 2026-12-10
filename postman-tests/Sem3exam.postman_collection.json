@@ -1,0 +1,53 @@
+{
+  "info": {
+    "_postman_id": "666ecf64-a30b-4400-9827-bfde6a8e2c4b",
+    "name": "Sem3exam",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58116210",
+    "_collection_link": "https://go.postman.co/collection/58116210-666ecf64-a30b-4400-9827-bfde6a8e2c4b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetPowerPrices",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status code is not 404\",function (){",
+              "pm.response.to.not.have.status(404);",
+              "})",
+              "pm.test(\"status code is 200 or 204\",function(){",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/PowerPrice/DK2/2026-11-12",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "PowerPrice",
+            "DK2",
+            "2026-11-12"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}

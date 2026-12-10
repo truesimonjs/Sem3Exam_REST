@@ -11,10 +11,10 @@ namespace Sem3Exam_REST.Controllers
     [ApiController]
     public class StartController : ControllerBase
     {
-        private readonly PowerPriceRepo repo;
+        private readonly EFCPowerPriceRepo repo;
         private readonly DailyPriceSummaryRepo summaryRepo;
 
-        public StartController(PowerPriceRepo repo, DailyPriceSummaryRepo summaryRepo)
+        public StartController(EFCPowerPriceRepo repo, DailyPriceSummaryRepo summaryRepo)
         {
             this.repo = repo;
             this.summaryRepo = summaryRepo;

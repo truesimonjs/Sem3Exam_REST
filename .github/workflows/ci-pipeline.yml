@@ -30,7 +30,7 @@ jobs:
       ## postman
     - name: Start API i baggrunden
       # Skift stien ud med stien til jeres .csproj fil for API'et
-      run: dotnet run --project Sem3Exam_REST\Sem3Exam_REST.csproj &
+      run: dotnet run --project Sem3Exam_REST/Sem3Exam_REST.csproj &
       env:
         ASPNETCORE_URLS: http://localhost:5219
 

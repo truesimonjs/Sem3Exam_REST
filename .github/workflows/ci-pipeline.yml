@@ -35,7 +35,7 @@ jobs:
         ASPNETCORE_URLS: http://localhost:5219
 
     - name: Vent på at API'et er klar
-      run: sleep 10 # Giver API'et tid til at starte op
+      run: sleep 60 # Giver API'et tid til at starte op
 
     - name: Installer Newman (Postman CLI)
       run: npm install -g newman

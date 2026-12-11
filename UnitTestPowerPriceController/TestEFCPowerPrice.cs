@@ -1,6 +1,6 @@
 ﻿using Sem3Exam_REST.Models;
 using Sem3Exam_REST.Services;
-namespace UnitTestPowerPriceController
+namespace UnitTest
 {
     [TestClass]
     public sealed class TestEFCPowerPrice

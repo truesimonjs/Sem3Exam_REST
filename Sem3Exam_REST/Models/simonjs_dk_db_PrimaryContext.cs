@@ -17,6 +17,8 @@ public partial class simonjs_dk_db_PrimaryContext : DbContext
     {
     }
 
+    public virtual DbSet<DailyPriceSummary> DailyPriceSummaries { get; set; }
+
     public virtual DbSet<PowerPrice> PowerPrices { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -25,9 +27,20 @@ public partial class simonjs_dk_db_PrimaryContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<DailyPriceSummary>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__DailyPri__3214EC0723066F9B");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.CurrentPrice).HasColumnType("decimal(18, 0)");
+            entity.Property(e => e.DailyAverage).HasColumnType("decimal(18, 0)");
+            entity.Property(e => e.Date).HasColumnType("datetime");
+            entity.Property(e => e.Difference).HasColumnType("decimal(18, 0)");
+        });
+
         modelBuilder.Entity<PowerPrice>(entity =>
         {
-            entity.HasKey(e => new { e.TimeDK, e.PriceArea }).HasName("PK__PowerPri__0527F58D59C74C05");
+            entity.HasKey(e => new { e.TimeDK, e.PriceArea }).HasName("PK__PowerPri__0527F58DE304243F");
 
             entity.Property(e => e.TimeDK).HasColumnType("datetime");
             entity.Property(e => e.PriceArea).HasMaxLength(255);
